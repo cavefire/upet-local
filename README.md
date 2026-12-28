@@ -48,8 +48,10 @@ You need a computer that is always on, in the same network as the box, with an a
 
 This needs Home Assistant OS, which can install apps.
 
-1. Go to **Settings > Apps > App store**, open the menu, choose **Repositories** and add `https://github.com/cavefire/upet-local`.
-2. Install **UPET Local** and start it. Home Assistant builds it on your device, which can take several minutes.
+1. Add the app repository `https://github.com/cavefire/home-assistant-apps`, with this button or under **Settings > Apps > App store**, in the menu under **Repositories**.
+
+   [![Add the app repository](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fcavefire%2Fhome-assistant-apps)
+2. Install **UPET Local** and start it.
 3. Open **Litter box** in the sidebar.
 
 ### With Docker Compose
@@ -85,7 +87,9 @@ The box then stops working with the official app. As long as the manufacturer's 
 
 Needs Home Assistant 2026.12 or newer.
 
-1. In [HACS](https://hacs.xyz), open the menu, choose **Custom repositories**, and add `https://github.com/cavefire/upet-local` as an **Integration**. Install **UPET Local** and restart Home Assistant. Without HACS, copy `custom_components/upet_local` into the folder `custom_components` of your configuration.
+1. Add this repository to [HACS](https://hacs.xyz) as an **Integration**, with this button or in the menu under **Custom repositories**. Install **UPET Local** and restart Home Assistant. Without HACS, copy `custom_components/upet_local` into the folder `custom_components` of your configuration.
+
+   [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=cavefire&repository=upet-local&category=integration)
 2. If the app runs in Home Assistant, it is found by itself: go to **Settings > Devices & services** and confirm it.
 3. If the app runs somewhere else, add the integration **UPET Local** there. The app shows the address, port and key under **Settings > Home Assistant**.
 
@@ -156,6 +160,12 @@ This runs all tests in their own containers. `./test.sh --home-assistant` adds a
 | `upet_local/upet/official/` | Import from the manufacturer's cloud |
 | `upet_local/frontend/` | Web interface: React, TypeScript, Vite, Tailwind |
 | `sim/`, `tests/` | Simulated box, cloud and Supervisor, and the tests |
+
+### Releases
+
+1. Set the new version in `upet_local/config.yaml` and `custom_components/upet_local/manifest.json`, and describe it in `upet_local/CHANGELOG.md`.
+2. Each push to `main` prepares a draft release with notes from the commit messages (`feat:`, `fix:`, `docs:` and so on).
+3. Publishing the draft builds the app's images. HACS then offers the integration, and the [app repository](https://github.com/cavefire/home-assistant-apps) picks up the app within a few hours.
 
 ## License
 

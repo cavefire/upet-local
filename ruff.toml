@@ -1,5 +1,5 @@
 line-length = 160
-exclude = ["sim/vendor"]
+exclude = ["sim/vendor", ".github/scripts"]
 
 [lint]
 select = ["E", "F", "B", "SIM", "UP", "C4", "I"]

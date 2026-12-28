@@ -1,13 +1,15 @@
 """Our codec against the app's own schemas (Google protobuf), byte by byte where it matters."""
+import json
 import random
 import sqlite3
 from datetime import UTC, datetime
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 from protocol import messages, risp
-from upet import proto
+from upet import config, proto
 from upet.official.importer import save_months
 from upet.reports import Reports
 from upet.store import Store
@@ -101,3 +103,8 @@ def test_database_copy_is_complete_and_can_be_restored(tmp_path):
     with pytest.raises(sqlite3.Error):
         live.save_copy(copy)
     assert copy.read_bytes() == before, "a failed copy keeps the last good one"
+
+
+def test_the_app_and_the_component_have_the_same_version():
+    manifest = json.loads((Path(__file__).parent / "manifest.json").read_text())
+    assert manifest["version"] == config.VERSION

@@ -8,6 +8,7 @@ COPY sim .
 COPY upet_local/config.yaml /tests/
 COPY upet_local/upet /tests/upet
 COPY custom_components/upet_local/client.py /tests/ha_client.py
+COPY custom_components/upet_local/manifest.json /tests/
 COPY tests /tests
 RUN install -d -o nobody /state
 USER nobody

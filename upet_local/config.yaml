@@ -1,6 +1,7 @@
 name: UPET Local
 version: "1.0.0"
 slug: upet_local
+image: ghcr.io/cavefire/upet-local   # built by .github/workflows/build.yml for each release
 description: Controls a UBPet C10 litter box in your own network, without the manufacturer's cloud
 url: https://github.com/cavefire/upet-local
 arch:

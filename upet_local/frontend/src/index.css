@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Colors by role. Cats keep their own color everywhere (--cat-0 to --cat-7). */
+:root {
+  color-scheme: light;
+  --page: #f3f5f3; --surface: #ffffff; --sunken: #eaeeeb; --line: #d9dfdb;
+  --ink: #18211e; --muted: #586560;
+  --accent: #17635a; --accent-ink: #ffffff; --accent-soft: #dcebe7;
+  --good: #12734a; --warn-soft: #fdf0d8; --bad: #b3261e; --bad-soft: #fbe6e4;
+  --sand: #d3b98a; --drum: #f4efe4;
+  --cat-0: #257de0; --cat-1: #f47230; --cat-2: #00b894; --cat-3: #f2a600; --cat-4: #ee7fac; --cat-5: #008a17; --cat-6: #6a4ce2; --cat-7: #ec4647;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #111513; --surface: #191919; --sunken: #242826; --line: #333a37;
+    --ink: #eef2f0; --muted: #a1ada8;
+    --accent: #7ccabb; --accent-ink: #0c2521; --accent-soft: #1d3731;
+    --good: #6fd3a0; --warn-soft: #37290f; --bad: #ff9d94; --bad-soft: #401c19;
+    --sand: #a88f62; --drum: #2c302d;
+    --cat-0: #338ced; --cat-1: #e76624; --cat-2: #00a888; --cat-3: #d28e05; --cat-4: #e24d8b; --cat-5: #0aac23; --cat-6: #9887ef; --cat-7: #eb6263;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page); --color-surface: var(--surface); --color-sunken: var(--sunken); --color-line: var(--line);
+  --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-accent: var(--accent); --color-accent-ink: var(--accent-ink); --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good); --color-warn-soft: var(--warn-soft); --color-bad: var(--bad); --color-bad-soft: var(--bad-soft);
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --animate-turn: turn 5s linear infinite;
+  --animate-rock: rock 2.4s ease-in-out infinite alternate;
+  @keyframes turn { to { transform: rotate(360deg); } }
+  @keyframes rock { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+}
+
+@layer base {
+  body { @apply bg-page text-ink font-sans; }
+  h1 { @apply text-2xl font-bold tracking-tight text-balance; }
+  h2 { @apply text-lg font-semibold; }
+  h3 { @apply font-semibold; }
+  button, select, summary, [type="checkbox"] { @apply cursor-pointer disabled:cursor-not-allowed; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-accent; }
+}
+
+@utility link { @apply text-accent underline underline-offset-2; }
+@utility note { @apply text-sm text-muted; }
+@utility hint { @apply rounded-lg bg-warn-soft px-3.5 py-2.5; }
+@utility problem { @apply rounded-lg bg-bad-soft px-3.5 py-2.5; }
+@utility input {
+  @apply min-h-11 w-full rounded-lg border border-muted/65 bg-surface px-3 py-2 font-normal;
+}

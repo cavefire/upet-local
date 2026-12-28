@@ -1,0 +1,22 @@
+{
+  "entity": {
+    "sensor": {
+      "status": { "default": "mdi:cat" },
+      "bin_visits": { "default": "mdi:delete" },
+      "visits_today": { "default": "mdi:counter" }
+    },
+    "button": {
+      "clean": { "default": "mdi:broom" },
+      "flatten": { "default": "mdi:waves" },
+      "pause": { "default": "mdi:pause" },
+      "resume": { "default": "mdi:play" },
+      "bin_emptied": { "default": "mdi:delete-empty" }
+    },
+    "switch": {
+      "auto_clean": { "default": "mdi:autorenew" },
+      "child_lock": { "default": "mdi:lock" },
+      "shake_mode": { "default": "mdi:vibrate" }
+    },
+    "number": { "clean_delay_min": { "default": "mdi:timer-sand" } }
+  }
+}

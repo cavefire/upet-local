@@ -1,0 +1,7 @@
+frontend:
+diagnostics:
+upet_test_helper:
+logger:
+  default: warning
+  logs:
+    custom_components.upet_local: debug

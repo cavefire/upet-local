@@ -1,0 +1,25 @@
+# Used by run.sh: a temporary Home Assistant with the component, next to the app and a simulated box.
+name: upet-ha-test
+
+services:
+  app:
+    ports: !reset []
+    environment:
+      UPET_POLL_SECONDS: 2
+      UPET_CLOUD_URL: http://official:8070
+      UPET_CLOUD_KEY: simulated-key
+      UPET_CLOUD_PAUSE: 0
+  official:
+    image: upet-sim
+    command: python official.py
+  ha:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    volumes:
+      - ./custom_components/upet_local:/config/custom_components/upet_local:ro
+      - ./tests/homeassistant/helper:/config/custom_components/upet_test_helper:ro
+      - ./tests/homeassistant/configuration.yaml:/config/configuration.yaml:ro
+    environment: { PYTHONDONTWRITEBYTECODE: 1 }
+  drive:
+    image: upet-sim
+    depends_on: { app: { condition: service_healthy } }
+    command: python -u /tests/homeassistant/drive.py

@@ -1,0 +1,6 @@
+line-length = 160
+exclude = ["sim/vendor"]
+
+[lint]
+select = ["E", "F", "B", "SIM", "UP", "C4", "I"]
+isort.known-first-party = ["box", "ha_client", "upet", "protocol"]

@@ -1,0 +1,1 @@
+{ "domain": "upet_test_helper", "name": "Test helper", "codeowners": [], "documentation": "https://github.com/cavefire/upet-local", "iot_class": "calculated", "requirements": [], "version": "1.0.0" }

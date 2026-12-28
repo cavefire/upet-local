@@ -1,0 +1,25 @@
+# For Coolify, or any other reverse proxy. The web interface has no login, so it isn't published here:
+# only the proxy reaches it, and the proxy must restrict who can open it.
+services:
+  app:
+    build: ./upet_local
+    image: upet-local
+    init: true
+    user: "1883:1883"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      UPET_HOST_IP: ${UPET_HOST_IP:-}         # address of the server, stored in the box
+      UPET_HOST_NAMES: ${UPET_HOST_NAMES:-}   # domain of the web interface
+      UPET_CLOUD_KEY: ${UPET_CLOUD_KEY:-}
+      UPET_BROKER_DIR: /mqtt                  # keeps the certificate and passwords out of the data and its backups
+    volumes: ["data:/data", "mqtt:/mqtt"]
+    ports:
+      - "8443:8443"     # the box and Home Assistant
+      - "21000:21000"   # the box (MQTT)
+    expose: ["8080"]    # web interface, for the proxy
+    restart: unless-stopped
+
+volumes:
+  data:
+  mqtt:

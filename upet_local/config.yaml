@@ -1,0 +1,31 @@
+name: UPET Local
+version: "1.0.0"
+slug: upet_local
+description: Controls a UBPet C10 litter box in your own network, without the manufacturer's cloud
+url: https://github.com/cavefire/upet-local
+arch:
+  - aarch64
+  - amd64
+startup: services
+# Shown in Home Assistant's sidebar. Home Assistant handles the sign-in.
+ingress: true
+ingress_stream: true
+panel_icon: mdi:cat
+panel_title: Litter box
+panel_admin: false
+ports:
+  8443/tcp: 8443
+  8444/tcp: 8444
+  21000/tcp: 21000
+discovery:
+  - upet_local   # lets the component find this app
+hassio_api: true   # reads this computer's address for the pairing
+backup: cold   # stops the app briefly, so the database is complete
+backup_exclude:
+  - "*/upet-copy.db"
+  - "*/upet-before-restore.db"
+options:
+  log_level: info
+schema:
+  log_level: list(debug|info|warning|error)
+  cloud_key: password?

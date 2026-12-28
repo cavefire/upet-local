@@ -1,0 +1,27 @@
+# Adds a simulated litter box and cloud:  docker compose -f compose.yaml -f compose.demo.yaml up -d --build
+name: upet-demo   # separate volumes, so demo data never mixes with yours
+
+services:
+  app:
+    environment:
+      UPET_SIM_URL: http://simbox:8090
+      UPET_POLL_SECONDS: 10
+      UPET_CLOUD_URL: http://official:8070
+      UPET_CLOUD_KEY: simulated-key
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+  simbox:
+    build: { context: ., dockerfile: sim/Dockerfile }
+    image: upet-sim
+    environment: { SIM_SPEED: 6 }
+    volumes: [sim:/state]
+    restart: unless-stopped
+
+  official:   # simulated manufacturer's cloud, to try out the import
+    image: upet-sim
+    depends_on: [simbox]
+    command: python official.py
+    restart: unless-stopped
+
+volumes:
+  sim:

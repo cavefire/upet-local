@@ -1,0 +1,166 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "UPET Local",
+        "description": "Enter the connection details from the app: Settings > Home Assistant > Show connection details.",
+        "data": {
+          "host": "Address",
+          "port": "Port",
+          "key": "Key"
+        },
+        "data_description": {
+          "host": "The address of the computer the app runs on.",
+          "port": "The port the litter box uses too. Usually 8443.",
+          "key": "Shown in the app under Settings > Home Assistant."
+        }
+      },
+      "reconfigure": {
+        "title": "UPET Local",
+        "description": "Change how Home Assistant reaches the app. Enter the key again too.",
+        "data": {
+          "host": "Address",
+          "port": "Port",
+          "key": "Key"
+        },
+        "data_description": {
+          "host": "The address of the computer the app runs on.",
+          "port": "The port the litter box uses too. Usually 8443.",
+          "key": "Shown in the app under Settings > Home Assistant."
+        }
+      },
+      "reauth_confirm": {
+        "title": "UPET Local",
+        "description": "The app no longer accepts the saved key. Enter the current one from Settings > Home Assistant.",
+        "data": {
+          "host": "Address",
+          "port": "Port",
+          "key": "Key"
+        },
+        "data_description": {
+          "host": "The address of the computer the app runs on.",
+          "port": "The port the litter box uses too. Usually 8443.",
+          "key": "Shown in the app under Settings > Home Assistant."
+        }
+      },
+      "hassio_confirm": {
+        "title": "UPET Local",
+        "description": "Connect to the UPET Local app and add your litter box and cats?"
+      }
+    },
+    "error": {
+      "cannot_connect": "The app doesn't answer. Check the address and port.",
+      "wrong_key": "The app doesn't accept this key. Copy the complete key again.",
+      "unsupported": "The app and this integration don't fit together. Update both."
+    },
+    "abort": {
+      "cannot_connect": "The app doesn't answer. Check the address and port.",
+      "wrong_key": "The app doesn't accept this key. Copy the complete key again.",
+      "unsupported": "The app and this integration don't fit together. Update both.",
+      "already_configured": "This app is already set up.",
+      "other_server": "These details belong to a different app installation.",
+      "reauth_successful": "Connected again.",
+      "reconfigure_successful": "Saved."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "The app doesn't answer, or needs an update."
+    },
+    "not_connected": {
+      "message": "The app isn't connected right now."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "idle": "Ready",
+          "cleaning": "Cleaning",
+          "flattening": "Flattening",
+          "emptying": "Emptying",
+          "returning": "Returning",
+          "paused": "Paused",
+          "blocked": "Blocked"
+        }
+      },
+      "last_cleaned": {
+        "name": "Last cleaned"
+      },
+      "last_visit": {
+        "name": "Last visit"
+      },
+      "bin_visits": {
+        "name": "Visits since emptying the bin",
+        "unit_of_measurement": "visits"
+      },
+      "weight": {
+        "name": "Weight"
+      },
+      "visits_today": {
+        "name": "Visits today",
+        "unit_of_measurement": "visits"
+      },
+      "duration": {
+        "name": "Duration of the last visit"
+      }
+    },
+    "binary_sensor": {
+      "cat_inside": {
+        "name": "Cat inside"
+      },
+      "cat_near": {
+        "name": "Cat nearby"
+      },
+      "problem": {
+        "name": "Problem"
+      },
+      "online": {
+        "name": "Connection"
+      },
+      "bin_full": {
+        "name": "Waste bin full"
+      }
+    },
+    "button": {
+      "clean": {
+        "name": "Clean"
+      },
+      "flatten": {
+        "name": "Flatten litter"
+      },
+      "pause": {
+        "name": "Pause"
+      },
+      "resume": {
+        "name": "Resume"
+      },
+      "bin_emptied": {
+        "name": "Waste bin emptied"
+      }
+    },
+    "switch": {
+      "auto_clean": {
+        "name": "Clean automatically"
+      },
+      "child_lock": {
+        "name": "Child lock"
+      },
+      "shake_mode": {
+        "name": "Shake while cleaning"
+      }
+    },
+    "number": {
+      "clean_delay_min": {
+        "name": "Wait before cleaning"
+      }
+    },
+    "image": {
+      "photo": {
+        "name": "Photo"
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+# Used by test.sh. No published ports, own volumes.
+name: upet-test
+
+services:
+  app:
+    ports: !reset []
+    environment:
+      UPET_POLL_SECONDS: 2
+      UPET_CLOUD_URL: http://official:8070
+      UPET_CLOUD_KEY: simulated-key
+      UPET_CLOUD_PAUSE: 0
+      UPET_BROKER_DIR: /mqtt
+    volumes: ["mqtt:/mqtt"]
+
+  official:
+    image: upet-sim
+    command: python official.py
+
+  tests:
+    build: { context: ., dockerfile: sim/Dockerfile }
+    image: upet-sim
+    depends_on:
+      app: { condition: service_healthy }
+      official: { condition: service_started }
+    entrypoint: python -m pytest -q -p no:cacheprovider
+    volumes: ["mqtt:/mqtt:ro"]
+    user: "1883"
+
+  # The same image as an app inside Home Assistant: started as root, with a token and the Supervisor's network.
+  supervisor:
+    image: upet-sim
+    user: root
+    command: python supervisor.py
+    networks: { hassio: { ipv4_address: 172.30.32.2 } }
+  haapp:
+    image: upet-local
+    init: true
+    depends_on: [supervisor]
+    environment: { SUPERVISOR_TOKEN: simulated-token }
+    tmpfs: ["/data:uid=0,gid=0,mode=755"]
+    networks: [hassio]
+  hatests:
+    image: upet-sim
+    depends_on:
+      haapp: { condition: service_healthy }
+    entrypoint: python -m pytest -q -p no:cacheprovider
+    networks: [hassio]
+
+networks:
+  hassio:
+    ipam: { config: [{ subnet: 172.30.32.0/23 }] }
+
+volumes:
+  mqtt:

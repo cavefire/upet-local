@@ -1,0 +1,30 @@
+name: upet
+
+services:
+  app:
+    build: ./upet_local
+    image: upet-local
+    init: true
+    user: "1883:1883"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      UPET_HOST_IP: ${UPET_HOST_IP:-}
+      UPET_HOST_NAMES: ${UPET_HOST_NAMES:-}
+      UPET_BOX_PORT: ${UPET_BOX_PORT:-8443}
+      UPET_WEB_TLS_PORT: ${UPET_WEB_TLS_PORT:-8444}
+      UPET_CLOUD_KEY: ${UPET_CLOUD_KEY:-}
+      UPET_LOG_LEVEL: ${UPET_LOG_LEVEL:-info}
+    volumes: ["data:/data"]
+    ports:
+      - "${UPET_WEB_PORT:-8080}:8080"        # web interface. It has no login: see "Security" in the README
+      - "${UPET_WEB_TLS_PORT:-8444}:8444"    # web interface over HTTPS, for Bluetooth pairing
+      - "${UPET_BOX_PORT:-8443}:8443"        # the litter box and Home Assistant
+      - "21000:21000"                        # the litter box (MQTT). Its firmware always uses this port
+    logging: { options: { max-size: 10m, max-file: "3" } }
+    restart: unless-stopped
+
+volumes:
+  data:

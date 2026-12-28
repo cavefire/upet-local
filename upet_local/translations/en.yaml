@@ -1,0 +1,11 @@
+configuration:
+  log_level:
+    name: Log level
+    description: How much the app writes to its log. "info" is enough unless you look for a problem.
+  cloud_key:
+    name: Key of the official app
+    description: Only needed to import from the manufacturer's cloud. It isn't part of this project. Leave it empty if you don't have it.
+network:
+  8443/tcp: The litter box and the Home Assistant component. After a change, the box has to be paired again.
+  8444/tcp: Page for pairing over Bluetooth and for the import
+  21000/tcp: The litter box (MQTT). Don't change it, because the box always uses this port.
